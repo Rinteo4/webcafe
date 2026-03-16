@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name="orders")
+@Table(name = "orders")
 public class Order {
 
     @Id
@@ -17,10 +17,11 @@ public class Order {
 
     private String status;
 
-    @OneToMany(mappedBy="order", cascade = CascadeType.ALL)
-    private List<Order_Iteam> items;
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    private List<Order_Item> items;
 
-    public Order(){}
+    public Order() {
+    }
 
     public Long getId() {
         return id;
@@ -54,11 +55,11 @@ public class Order {
         this.status = status;
     }
 
-    public List<Order_Iteam> getItems() {
+    public List<Order_Item> getItems() {
         return items;
     }
 
-    public void setItems(List<Order_Iteam> items) {
+    public void setItems(List<Order_Item> items) {
         this.items = items;
     }
 }
